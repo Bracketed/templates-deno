@@ -1,4 +1,4 @@
-name: ninjaninja140-ts-template
+name: bracketed-deno-template
 
 include:
     - services.compose.yaml
@@ -8,8 +8,8 @@ services:
     # This file will not automatically be deployed when Visual Studio Code opens this project
     # I'd suggest leaving ports open for services in this file for debugging purposes
     app:
-        image: ninjaninja140/ts-template
-        container_name: ninjaninja140-ts-template
+        image: bracketed/deno-template
+        container_name: bracketed-deno-template
         restart: always
         build:
             context: ../..

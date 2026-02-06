@@ -1,15 +1,14 @@
-# ninjaninja140's Templates - Node.js /w TypeScript
+# ninjaninja140's Templates - Deno (TypeScript)
 
 Hello and welcome!
 This is a template repository made for convenience to others by ninjaninja140!
 
-As the title suggests, this is a Node.js based TypeScript Template.
-If you would like to use the JavaScript version of this template, please go to <https://github.com/ninjaninja140/nodejs-template-js>
+As the title suggests, this is a Deno based Template.
 This Template has been pre-configured with docker so you can go straight into your Dockerized project with little configuration required!
 
 ## Getting a copy
 
-To begin on your own project, you can either fork this repository and begin your project or you could select this repository at `ninjaninja140/nodejs-template-ts` as a template when creating a new repository or you could just clone it and work locally!
+To begin on your own project, you can either fork this repository and begin your project or you could select this repository at `bracketed/templates-deno` as a template when creating a new repository or you could just clone it and work locally!
 
 ## Setup & Install
 
@@ -18,49 +17,17 @@ To begin on your own project, you can either fork this repository and begin your
 Just remove the `docker` folder and the `entrypoint.sh` file and you should be good to go!
 You may also need to remove the `validate.yml` and `ci.yml` files as they use Docker to check if the project can be compiled with Docker.
 
-### For using NPM instead of Yarn
+### Install using Deno
 
-If you are using npm, please remove the `yarn.lock` and `.yarnrc.yml` files along with the `.yarn` directory.
-Please also remove the `COPY --chown=node:node .yarnrc.yml .` line in the `Dockerfile` if you are using Docker.
-You also need to change all the command scripts in `package.json` that start with `yarn` to `npx`.
+Just install Deno using these easy commands!
 
-### Install using Yarn
-
-This project is pre-configured with yarn so if you haven't removed yarn's dependencies if you are using NPM in the `For using NPM instead of Yarn` section above, you should be fine to run the command below. If you encounter any errors while running it that are not your own computer's errors, please feel free to open an issue so I can fix it.
-Running `yarn install` should install all the necessary development dependencies, after its finished you should be good to go!
-
-### Install using NPM
-
-If you wish to use NPM in this project, please follow the instructions in the `For using NPM instead of Yarn` section above before running any commands.
-Running `npm install` after following the section referenced above, you should be ready to start coding!
-
-## Usage
-
-### Testing
-
-If you have a different file structure than the one that is currently set up where `index.ts` is your main file please make sure to set up the `test` script in the `package.json` file to point to the file you wish to run.
-
-To test your application run either of the two commands:
-
-- NPM: `npm run test`
-- Yarn: `yarn run test` or `yarn test`
-
-Use CTRL or COMMAND + C to exit.
-
-### Compiling
-
-A pre-configured `tsconfig.json` and `tsup.config.ts` file has been made for your convenience, any edits you wish to make, do them now before running the next command.
-To compile your project into JavaScript, run our pre-configured `yarn build` command.
-
-**NOTE** When you are building this project with Docker, it is compiled in the build stages, so don't worry about compiling before building.
+- *Linux & macOS*: `curl -fsSL https://deno.land/install.sh | sh`
+- *Windows*: `irm https://deno.land/install.ps1 | iex`
 
 ### Running
 
 If you haven't done so, please compile your project now.
-To run your application, run either of the two commands:
-
-- NPM: `npm run start`
-- Yarn: `yarn run start` or `yarn start`
+To run your application, run `deno task dev` (to run it in dev watch mode), or `deno task run` to run it in its default, production ready mode.
 
 Use CTRL or COMMAND + C to exit.
 

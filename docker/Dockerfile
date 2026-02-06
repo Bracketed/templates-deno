@@ -1,40 +1,22 @@
-FROM node:25-bullseye-slim AS base
+FROM denoland/deno:latest AS base
 WORKDIR /usr/src/app
 
-COPY --chown=node:node .yarn/ .yarn/
-COPY --chown=node:node src/ src/
-COPY --chown=node:node yarn.lock .
-COPY --chown=node:node package.json .
-COPY --chown=node:node .yarnrc.yml .
-COPY --chown=node:node .gitmodules .
-
-RUN apt-get update -y && \
-    apt-get install -y git
-
-RUN git config --global --add safe.directory /usr/src/app
-RUN git init
-RUN git submodule init
-RUN git submodule update
+COPY --chown=deno:deno src/ src/
+COPY --chown=deno:deno deno.lock .
+COPY --chown=deno:deno deno.json .
 
 FROM base AS builder
-COPY --chown=node:node tsconfig.json tsconfig.json
-COPY --chown=node:node tsup.config.ts tsup.config.ts
-
-RUN yarn install --immutable && \
-    yarn tsup
+RUN deno cache src/Entrypoint.ts --lock=deno.lock
 
 FROM base AS runner
-#COPY --chown=node:node .env .env
-COPY --chown=node:node --from=builder /usr/src/app/dist dist
-COPY --chown=node:node --from=builder /usr/src/app/node_modules/ node_modules/
-COPY --chown=node:node entrypoint.sh entrypoint.sh
+# COPY --chown=node:node .env .env
+COPY --chown=deno:deno entrypoint.sh entrypoint.sh
 
-RUN yarn workspaces focus --all --production
-RUN chown node:node /usr/src/app
+RUN chown deno:deno /usr/src/app
 RUN chmod +x ./entrypoint.sh
 
 ENV NODE_ENV="production"
 
-USER node
+USER deno
 
 ENTRYPOINT ["./entrypoint.sh"]

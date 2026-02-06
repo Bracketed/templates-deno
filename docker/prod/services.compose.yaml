@@ -6,5 +6,5 @@ services:
   # I'd strongly advise not opening ports unless they are needed to be open during production deployments
   # This file is not automatically deployed on VSC boot.
   nothing:
-    image: scratch
+    image: hello-world
     command: [""]

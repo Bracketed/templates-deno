@@ -1,4 +1,4 @@
-name: ninjaninja140-ts-template
+name: bracketed-deno-template
 
 include:
     - services.compose.yaml
@@ -9,8 +9,8 @@ services:
     # I'd strongly advise not opening ports unless they are needed to be open during production deployments
     # This file is not automatically deployed on VSC boot.
     app:
-        image: ninjaninja140/ts-template
-        container_name: ninjaninja140-ts-template
+        image: bracketed/deno-template
+        container_name: bracketed-deno-template
         restart: always
         build:
             context: ../..
